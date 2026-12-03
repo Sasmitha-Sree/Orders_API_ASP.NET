@@ -1,0 +1,39 @@
+@baseUrl = http://localhost:5080
+@productId = 100000
+
+### Create a product
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Keyboard",
+  "description": "Mechanical, tenkeyless",
+  "price": 49.99,
+  "stockAvailable": 10
+}
+
+### List all products
+GET {{baseUrl}}/api/products
+
+### Get a product
+GET {{baseUrl}}/api/products/{{productId}}
+
+### Replace a product
+PUT {{baseUrl}}/api/products/{{productId}}
+Content-Type: application/json
+
+{
+  "name": "Keyboard Pro",
+  "description": "Mechanical, full size",
+  "price": 59.00,
+  "stockAvailable": 12
+}
+
+### Remove 3 units from stock
+PUT {{baseUrl}}/api/products/decrement-stock/{{productId}}/3
+
+### Add 5 units to stock
+PUT {{baseUrl}}/api/products/add-to-stock/{{productId}}/5
+
+### Delete a product
+DELETE {{baseUrl}}/api/products/{{productId}}
